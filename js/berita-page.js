@@ -8,6 +8,8 @@
     const {esc,formatDate,safeImage} = window.WartaArticles;
     document.title = `${a.title} | WARTA MATASKA`;
     const image = safeImage(a.image_url);
-    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${image ? `<img src="${esc(image)}" alt="Foto pendukung: ${esc(a.title)}" loading="lazy">` : ''}<p class="lead">${esc(a.summary)}</p><div class="article-body">${esc(a.content)}</div>`;
+    const caption = String(a.image_caption || '').trim();
+    const figure = image ? `<figure class="article-figure"><img src="${esc(image)}" alt="${esc(caption || ('Foto pendukung: ' + a.title))}" loading="lazy">${caption ? `<figcaption class="article-caption">${esc(caption)}</figcaption>` : ''}</figure>` : '';
+    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${figure}<p class="lead">${esc(a.summary)}</p><div class="article-body">${esc(a.content)}</div>`;
   } catch (err) { console.error(err); box.innerHTML='<p class="error">Gagal memuat artikel. Periksa koneksi dan konfigurasi Supabase.</p>'; }
 })();
