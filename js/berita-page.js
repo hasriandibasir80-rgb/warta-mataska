@@ -10,6 +10,20 @@
     const image = safeImage(a.image_url);
     const caption = String(a.image_caption || '').trim();
     const figure = image ? `<figure class="article-figure"><img src="${esc(image)}" alt="${esc(caption || ('Foto pendukung: ' + a.title))}" loading="lazy">${caption ? `<figcaption class="article-caption">${esc(caption)}</figcaption>` : ''}</figure>` : '';
-    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${figure}<p class="lead">${esc(a.summary)}</p><div class="article-body">${esc(a.content)}</div>`;
+    const gallery = Array.isArray(a.gallery) ? a.gallery.filter(item => item && safeImage(item.url)) : [];
+    const galleryFigure = (item, index) => {
+      const itemCaption = String(item.caption || '').trim();
+      return `<figure class="article-figure"><img src="${esc(safeImage(item.url))}" alt="${esc(itemCaption || ('Foto galeri ' + (index + 1) + ': ' + a.title))}" loading="lazy">${itemCaption ? `<figcaption class="article-caption">${esc(itemCaption)}</figcaption>` : ''}</figure>`;
+    };
+    const used = new Set();
+    const body = esc(a.content).replace(/\[foto:(\d+)\]/gi, (marker, number) => {
+      const index = Number(number) - 1;
+      if (!gallery[index] || used.has(index)) return '';
+      used.add(index);
+      return galleryFigure(gallery[index], index);
+    });
+    const remaining = gallery.map((item, index) => used.has(index) ? '' : galleryFigure(item, index)).join('');
+    const gallerySection = remaining ? `<section class="article-gallery"><h2>Galeri Foto</h2>${remaining}</section>` : '';
+    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${figure}<p class="lead">${esc(a.summary)}</p><div class="article-body">${body}</div>${gallerySection}`;
   } catch (err) { console.error(err); box.innerHTML='<p class="error">Gagal memuat artikel. Periksa koneksi dan konfigurasi Supabase.</p>'; }
 })();
