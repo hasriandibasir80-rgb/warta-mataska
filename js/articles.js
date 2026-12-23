@@ -12,7 +12,7 @@
     return response.json();
   }
   const getArticles = () => query('articles?select=id,title,slug,summary,category_id,image_url,author_name,published_at,categories(name,slug)&status=eq.published&order=published_at.desc&limit=100');
-  const getArticle = id => query(`articles?select=id,title,slug,summary,content,image_url,author_name,published_at,categories(name,slug)&status=eq.published&id=eq.${encodeURIComponent(id)}&limit=1`);
+  const getArticle = id => query(`articles?select=id,title,slug,summary,content,image_url,image_caption,author_name,published_at,categories(name,slug)&status=eq.published&id=eq.${encodeURIComponent(id)}&limit=1`);
   const safeImage = url => { try { const u = new URL(url); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
   window.WartaArticles = {query,getArticles,getArticle,esc,formatDate,safeImage};
 })();
