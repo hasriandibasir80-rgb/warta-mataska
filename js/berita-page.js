@@ -24,6 +24,19 @@
     });
     const remaining = gallery.map((item, index) => used.has(index) ? '' : galleryFigure(item, index)).join('');
     const gallerySection = remaining ? `<section class="article-gallery"><h2>Galeri Foto</h2>${remaining}</section>` : '';
-    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${figure}<p class="lead">${esc(a.summary)}</p><div class="article-body">${body}</div>${gallerySection}`;
+    const shareUrl = 'https://warta-mataska-og.hasriandibasir80.workers.dev/?id=' + encodeURIComponent(id);
+    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(a.title + '\n' + shareUrl);
+    const shareSection = `<section class="share-actions"><span>Bagikan artikel ini:</span><a class="share-wa" href="${esc(waUrl)}" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="share-copy" type="button" id="copyLink">Salin Link</button><span class="share-note" id="copyNote" role="status"></span></section>`;
+    box.innerHTML = `<span class="eyebrow">${esc(a.categories?.name || 'Berita Sekolah')}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(formatDate(a.published_at))}${a.author_name ? ' · '+esc(a.author_name):''}</p>${figure}<p class="lead">${esc(a.summary)}</p><div class="article-body">${body}</div>${shareSection}${gallerySection}`;
+    const copyButton = document.getElementById('copyLink');
+    const copyNote = document.getElementById('copyNote');
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyNote.textContent = 'Tautan tersalin.';
+      } catch (err) {
+        copyNote.textContent = shareUrl;
+      }
+    });
   } catch (err) { console.error(err); box.innerHTML='<p class="error">Gagal memuat artikel. Periksa koneksi dan konfigurasi Supabase.</p>'; }
 })();
