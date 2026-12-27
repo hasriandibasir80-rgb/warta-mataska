@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
-  <style>.brand-logo{width:64px;height:64px;object-fit:contain;flex:none}</style>
+  <style>.brand-logo{width:64px;height:64px;object-fit:contain;flex:none}.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.video-card{display:block;background:#fff;border:1px solid #dce4eb;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}.video-thumb{position:relative;aspect-ratio:16/9;background:#194b72;display:flex;align-items:center;justify-content:center}.video-thumb img{width:100%;height:100%;object-fit:cover;display:block}.video-play{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(25,75,114,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px}.video-platform{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}.video-card-body{padding:16px 18px 18px}.video-card-body h3{margin:0 0 8px;font:700 19px/1.35 Georgia,serif}.video-card-body .meta{color:#64748b;font-size:14px;margin:0}@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.video-grid{grid-template-columns:1fr}}</style>
   <script src="script.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/articles.js" defer></script>
@@ -32,7 +32,7 @@
       <button class="menu-toggle" id="menuToggle" aria-controls="nav" aria-expanded="false">☰ Menu</button>
     </div>
     <nav id="nav" class="nav" aria-label="Navigasi utama"><div class="wrap nav-inner">
-      <a href="#beranda">Beranda</a><a href="#berita">Berita Sekolah</a><a href="#prestasi">Prestasi</a><a href="#karya">Karya Siswa</a><a href="#guru">Ruang Guru</a><a href="#serba">Serba-Serbi</a><a href="#tentang">Tentang</a>
+      <a href="#beranda">Beranda</a><a href="#berita">Berita Sekolah</a><a href="#prestasi">Prestasi</a><a href="#karya">Karya Siswa</a><a href="#guru">Ruang Guru</a><a href="#video">Video</a><a href="#serba">Serba-Serbi</a><a href="#tentang">Tentang</a>
     </div></nav>
   </header>
   <main id="konten">
@@ -43,6 +43,9 @@
     <section class="section wrap" id="berita"><div class="section-head"><div><span class="eyebrow">KABAR TERKINI</span><h2>Berita & Cerita Sekolah</h2></div><span class="section-note">Artikel diterbitkan oleh redaksi</span></div>
       <div class="filters"><label for="search">Cari berita</label><input id="search" type="search" placeholder="Cari judul atau isi berita..."><label for="category">Kategori</label><select id="category"><option value="semua">Semua kategori</option><option value="Berita Sekolah">Berita Sekolah</option><option value="Prestasi">Prestasi</option><option value="Karya Siswa">Karya Siswa</option><option value="Ruang Guru">Ruang Guru</option></select></div>
       <div class="news-grid" id="newsGrid" aria-live="polite"></div><p class="empty" id="emptyState" hidden>Belum ada berita yang sesuai dengan pencarian.</p>
+    </section>
+    <section class="section wrap" id="video"><div class="section-head"><div><span class="eyebrow">TONTONAN SEKOLAH</span><h2>Video Terbaru</h2></div><span class="section-note">Video diterbitkan oleh redaksi</span></div>
+      <div class="video-grid" id="videoGrid" aria-live="polite"></div><p class="empty" id="videoEmptyState" hidden>Belum ada video yang diterbitkan.</p>
     </section>
     <section class="feature-band" id="edisi"><div class="wrap edition"><div><span class="eyebrow">TABLOID DIGITAL</span><h2>Edisi Warta Mataska</h2><p>Nantinya, pembaca dapat menikmati kumpulan berita dalam edisi tabloid sekolah. Fitur arsip dan PDF akan ditambahkan setelah sistem penerbitan tersedia.</p><span class="pill">Segera hadir</span></div><div class="edition-cover"><span>EDISI DIGITAL</span><strong>WARTA<br>MATASKA</strong><small>Inspirasi dari sekolah kita</small></div></div></section>
     <section class="section wrap" id="prestasi"><div class="section-head"><div><span class="eyebrow">RUANG APRESIASI</span><h2>Prestasi & Inspirasi</h2></div></div><div class="info-grid"><article><span class="info-icon">★</span><h3>Prestasi Siswa</h3><p>Tempat mengapresiasi pencapaian akademik dan nonakademik.</p></article><article id="karya"><span class="info-icon">✎</span><h3>Karya Siswa</h3><p>Ruang bagi puisi, cerita, gambar, dan kreativitas siswa.</p></article><article id="guru"><span class="info-icon">▣</span><h3>Ruang Guru</h3><p>Berbagi praktik baik, gagasan, dan pengalaman pendidikan.</p></article></div></section>
