@@ -4,7 +4,7 @@
   const category = document.getElementById('category');
   const empty = document.getElementById('emptyState');
   if (!grid || !search || !category) return;
-  const {getArticles,esc,formatDate,safeImage} = window.WartaArticles;
+  const {getArticles,getVideos,detectVideo,esc,formatDate,safeImage} = window.WartaArticles;
   let articles = [];
   function render() {
     const q = search.value.trim().toLocaleLowerCase('id');
@@ -14,8 +14,20 @@
     empty.hidden = rows.length > 0;
     empty.textContent = articles.length ? 'Tidak ada berita sesuai pencarian.' : 'Belum ada berita yang diterbitkan.';
   }
+  const videoGrid = document.getElementById('videoGrid');
+  const videoEmpty = document.getElementById('videoEmptyState');
+  function renderVideos(videos) {
+    const rows = videos.map(video => ({video, detected: detectVideo(video.video_url)})).filter(row => row.detected);
+    videoGrid.innerHTML = rows.map(({video,detected}) => `<a class="video-card" href="video.html?id=${encodeURIComponent(video.id)}"><span class="video-thumb">${detected.thumbnail ? `<img src="${esc(detected.thumbnail)}" alt="Sampul video: ${esc(video.title)}" loading="lazy">` : '<span style="color:#fff;font:700 34px Georgia,serif" aria-hidden="true">WM</span>'}<span class="video-platform">${esc(detected.label)}</span><span class="video-play" aria-hidden="true">▶</span></span><span class="video-card-body" style="display:block"><h3>${esc(video.title)}</h3><p class="meta">${esc(formatDate(video.published_at))}</p></span></a>`).join('');
+    if (videoEmpty) videoEmpty.hidden = rows.length > 0;
+  }
   grid.innerHTML = '<p>Memuat berita dari Supabase...</p>';
   try { articles = await getArticles(); render(); }
   catch(err) { console.error(err); grid.innerHTML='<p role="alert">Gagal mengambil berita dari Supabase. Periksa koneksi, konfigurasi, dan kebijakan RLS.</p>'; empty.hidden=true; }
   search.addEventListener('input',render); category.addEventListener('change',render);
+  if (videoGrid && typeof getVideos === 'function' && typeof detectVideo === 'function') {
+    videoGrid.innerHTML = '<p>Memuat video dari Supabase...</p>';
+    try { renderVideos(await getVideos(6)); }
+    catch(err) { console.error(err); videoGrid.innerHTML='<p role="alert">Gagal mengambil video dari Supabase. Periksa koneksi, konfigurasi, dan kebijakan RLS.</p>'; if (videoEmpty) videoEmpty.hidden=true; }
+  }
 })();
