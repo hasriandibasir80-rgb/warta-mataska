@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /warta-mataska/admin/
+
+Sitemap: https://hasriandibasir80-rgb.github.io/warta-mataska/sitemap.xml
